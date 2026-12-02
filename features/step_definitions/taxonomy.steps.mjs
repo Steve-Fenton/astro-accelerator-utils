@@ -22,6 +22,9 @@ class MockPosts {
     all() {
         return this._all;
     }
+    filtered(predicate) {
+        return this.all().filter(predicate);
+    }
 }
 
 class MockUrlFormatter {

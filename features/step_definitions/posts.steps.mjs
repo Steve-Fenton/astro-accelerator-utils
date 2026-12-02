@@ -130,3 +130,52 @@ Then('the posts instance should be initialized', function () {
     assert.ok(this.posts instanceof Posts);
     assert.ok(typeof this.posts.fetchAll === 'function');
 });
+
+const keepAll = () => true;
+
+Then('I should have {int} filtered posts', function (count) {
+    assert.strictEqual(this.result.length, count);
+});
+
+When('I get filtered posts excluding {string}', function (title) {
+    this.result = this.posts.filtered(p => p.frontmatter.title !== title);
+});
+
+When('I get filtered posts with a counting predicate multiple times', function () {
+    this.predicateCalls = 0;
+    const counting = () => {
+        this.predicateCalls++;
+        return true;
+    };
+    this.posts.filtered(counting);
+    this.posts.filtered(counting);
+    this.posts.filtered(counting);
+});
+
+Then('the counting predicate should run once per post', function () {
+    assert.strictEqual(this.predicateCalls, 3);
+});
+
+When('I splice a post from the first filtered result', function () {
+    this.firstResult = this.posts.filtered(keepAll);
+    this.firstResult.splice(0, 1);
+    this.secondResult = this.posts.filtered(keepAll);
+});
+
+Then('the second filtered result should still have 3 posts', function () {
+    assert.strictEqual(this.secondResult.length, 3);
+});
+
+When('I get filtered posts, add a post, and clear the cache', function () {
+    this.posts.filtered(keepAll);
+    this.mockData = [
+        ...this.mockData,
+        { url: '/page4', file: '/src/pages/page4.md', frontmatter: { title: 'Page 4' } }
+    ];
+    this.cache.clear();
+    this.result = this.posts.filtered(keepAll);
+});
+
+Then('the refreshed filtered result should have 4 posts', function () {
+    assert.strictEqual(this.result.length, 4);
+});

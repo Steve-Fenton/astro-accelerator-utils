@@ -39,3 +39,23 @@ Scenario: root handles empty subfolder parameter
 Scenario: posts uses default fetchAll when not provided
     Given I have a posts instance without custom fetchAll
     Then the posts instance should be initialized
+
+Scenario: filtered returns posts matching the predicate
+    Given I have a posts instance with mock data
+    When I get filtered posts excluding "Page 2"
+    Then I should have 2 filtered posts
+
+Scenario: filtered memoizes results for the same predicate
+    Given I have a posts instance with mock data
+    When I get filtered posts with a counting predicate multiple times
+    Then the counting predicate should run once per post
+
+Scenario: filtered returns independent copies
+    Given I have a posts instance with mock data
+    When I splice a post from the first filtered result
+    Then the second filtered result should still have 3 posts
+
+Scenario: filtered refreshes when the posts cache is cleared
+    Given I have a posts instance with mock data
+    When I get filtered posts, add a post, and clear the cache
+    Then the refreshed filtered result should have 4 posts

@@ -19,6 +19,20 @@ export declare class Posts {
      */
     all(): MarkdownInstance[];
     /**
+     * Gets all markdown posts that match the predicate.
+     * Results are memoized per predicate for as long as the posts cache
+     * holds the same data, so pass a stable function reference
+     * (for example, PostFiltering.isListable) rather than an inline lambda.
+     * @param {(post: MarkdownInstance) => boolean} predicate
+     * @returns {MarkdownInstance[]}
+     */
+    filtered(predicate: (post: MarkdownInstance) => boolean): MarkdownInstance[];
+    /**
+     * Gets the shared, cached array of posts (do not mutate)
+     * @returns {MarkdownInstance[]}
+     */
+    source(): MarkdownInstance[];
+    /**
      * Gets top-level markdown posts in the site
      * @returns {MarkdownInstance[]}
      */

@@ -13,6 +13,10 @@ class MockPosts {
     all() {
         return this.authors;
     }
+
+    filtered(predicate) {
+        return this.all().filter(predicate);
+    }
 }
 
 Before(function() {

@@ -25,6 +25,10 @@ class MockPosts {
         return this.pages;
     }
 
+    filtered(predicate) {
+        return this.all().filter(predicate);
+    }
+
     root() {
         return this.pages.filter(p => p.url.split('/').length <= 3);
     }
@@ -46,6 +50,10 @@ class MockTaxonomy {
 
     getTaxonomy() {
         return { categories: [], tags: [], topTags: [] };
+    }
+
+    all() {
+        return this.getTaxonomy();
     }
 }
 
@@ -450,6 +458,10 @@ class MockTaxonomyWithLinks {
 
     getTaxonomy() {
         return this.entries;
+    }
+
+    all() {
+        return this.getTaxonomy();
     }
 }
 
