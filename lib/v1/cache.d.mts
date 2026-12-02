@@ -2,7 +2,7 @@ export declare class Cache {
     maxAge: number;
     /**
      * Constructor
-     * @param {number} maxAge
+     * @param {number} maxAge Time to live, in seconds
      */
     constructor(maxAge: number);
     /**
@@ -14,30 +14,28 @@ export declare class Cache {
     /**
      * Gets an item from the cache
      * @param {string} key
-     * @returns {Promise<any>}
+     * @returns {any} The cached value, or null if missing or expired
      */
-    getItem(key: string): Promise<any>;
+    getItem(key: string): any;
     /**
      * Adds an item to the cache
      * @param {string} key
      * @param {any} value
-     * @returns {Promise<void>}
+     * @returns {void}
      */
-    setItem(key: string, value: any): Promise<void>;
+    setItem(key: string, value: any): void;
     /**
      * Clears the cache
-     * @returns {Promise<void>}
+     * @returns {void}
      */
-    clear(): Promise<void>;
+    clear(): void;
     /**
-     * Get's the path of the cache files
-     * @returns {string}
-     */
-    getCachePath(): string;
-    /**
-     * Gets the file path for a cache item
+     * Gets an unexpired cache entry, removing it if it has expired
      * @param {string} key
-     * @returns {string}
+     * @returns {{ value: any, expires: number } | null}
      */
-    getItemPath(key: string): string;
+    getEntry(key: string): {
+        value: any;
+        expires: number;
+    } | null;
 }

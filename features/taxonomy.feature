@@ -20,7 +20,6 @@ Scenario: links generates correct taxonomy links with default fallbacks
     Then tag should be "tag"
     And category should be "category"
 
-
 Scenario: getTaxonomy correctly aggregates tags and categories
     Given I have a taxonomy instance with a list of posts
     When I request to generate taxonomy
