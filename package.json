@@ -1,6 +1,6 @@
 {
   "name": "astro-accelerator-utils",
-  "version": "0.7.2",
+  "version": "0.7.3",
   "description": "Astro utilities for Astro Accelerator.",
   "main": "index.mjs",
   "type": "module",
@@ -37,7 +37,7 @@
   "homepage": "https://astro.stevefenton.co.uk/",
   "devDependencies": {
     "@cucumber/cucumber": "^13.3.0",
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "c8": "^12.0.0",
     "cspell": "^10.7.0",
     "rehype-stringify": "^10.0.1",
